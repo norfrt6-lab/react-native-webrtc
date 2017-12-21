@@ -8,21 +8,24 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#import <Foundation/Foundation.h>
-
-#import "WebRTC/RTCVideoRenderer.h"
+#import <WebRTC/RTCVideoFrame.h>
 
 NS_ASSUME_NONNULL_BEGIN
-RTC_EXPORT
 
-/**
- * RTCMTLVideoView is thin wrapper around MTKView.
- *
- * It has id<RTCVideoRenderer> property that renders video frames in the view's
- * bounds using Metal.
- */
-NS_CLASS_AVAILABLE_IOS(9)
-@interface RTCMTLVideoView : UIView <RTCVideoRenderer>
+@class RTCVideoCapturer;
+
+RTC_EXPORT
+@protocol RTCVideoCapturerDelegate <NSObject>
+- (void)capturer:(RTCVideoCapturer *)capturer didCaptureVideoFrame:(RTCVideoFrame *)frame;
+@end
+
+RTC_EXPORT
+@interface RTCVideoCapturer : NSObject
+
+@property(nonatomic, readonly, weak) id<RTCVideoCapturerDelegate> delegate;
+
+- (instancetype)initWithDelegate:(id<RTCVideoCapturerDelegate>)delegate;
 
 @end
+
 NS_ASSUME_NONNULL_END
